@@ -18,3 +18,7 @@ venv/
 # System files
 .DS_Store
 Thumbs.db
+# React
+node_modules/
+dist/
+.env.local
