@@ -13,7 +13,7 @@ def knowledge_index():
     from langchain_community.vectorstores import FAISS
     docs=[]
     for file in (ROOT/"rag_documents").glob("*.md"):
-        for section in file.read_text().split("\n# "):
+        for section in file.read_text(encoding="utf-8").split("\n# "):
             if not section.strip(): continue
             docs.append(Document(page_content=section.strip(), metadata={"source":file.name}))
     # The default offline embedding uses TF-IDF vectors; semantic mode is optional.
@@ -48,13 +48,38 @@ def knowledge(question):
         evidence=[d.page_content for d in docs]
         # Default is extractive, cited answer: no invented claims, no API key.
         # Optionally use a local or hosted OpenAI-compatible generation endpoint.
+        if os.getenv("OLLAMA_MODEL"):
+            from langchain_ollama import ChatOllama
+
+            llm = ChatOllama(
+                model=os.getenv("OLLAMA_MODEL"),
+                temperature=0
+            )
+
+            prompt = (
+                "Answer using only the provided evidence. "
+                "Keep the answer concise and cite sources. "
+                "If evidence is insufficient, say so.\n\n"
+                + "\n\n".join(evidence)
+                + "\n\nQuestion: " + question
+            )
+
+            answer = llm.invoke(prompt).content
+
+            return {
+                "answer": answer,
+                "sources": list(dict.fromkeys(
+                    d.metadata["source"] for d in docs
+                )),
+                "mode": "rag_generation"
+            }
         if os.getenv("OPENAI_API_KEY"):
             from langchain_openai import ChatOpenAI
             llm=ChatOpenAI(model=os.getenv("RAG_MODEL","gpt-4o-mini"),temperature=0)
             prompt="Answer only from these excerpts, quote source names, state if unsupported.\n"+"\n\n".join(evidence)+"\nQuestion: "+question
             answer=llm.invoke(prompt).content
             return {"answer":answer,"sources":evidence,"mode":"rag_generation"}
-        return {"answer":"\n\n".join(evidence),"sources":[d.metadata["source"] for d in docs],"mode":mode+"_retrieval"}
+        return {"answer":"\n\n".join(evidence),"sources":list(dict.fromkeys(d.metadata["source"] for d in docs)),"mode":mode+"_retrieval"}
     except Exception as exc:
         return {"answer":"Knowledge retrieval is not ready. Install requirements-rag.txt and ensure the embedding model is available. Analytics questions still work.","sources":[],"mode":"retrieval_unavailable","detail":type(exc).__name__}
 
