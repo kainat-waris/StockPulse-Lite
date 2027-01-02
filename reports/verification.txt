@@ -1,0 +1,21 @@
+Verified in the execution environment:
+- Raw CSV SHA-256: 32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9 (matches earlier raw upload).
+- Cleaning script executed successfully, row/value reconciliations passed.
+- EDA script executed; CSV summaries, charts and evidence-backed report saved.
+- Linear Regression trained; naive comparison, test predictions, forecast and metrics saved.
+- npm install and npm run build succeeded (React/Recharts production build).
+- Five Python test cases passed, including 10 endpoint smoke tests, reconciliation, forecast metadata, assistant numerical results matching /products, and LangChain/FAISS local TF-IDF evidence retrieval.
+- A browser visual smoke test could not start because the chromium executable was unavailable. UI build is verified, browser end-to-end interaction remains unverified.
+- Neural sentence-transformer option and hosted LLM generation not tested. Default key-free local retrieval tested. Dockerfile supplied, Docker build not executed.
+test_assistant_analytics (test_project.TestProject.test_assistant_analytics) ... ok
+test_endpoints (test_project.TestProject.test_endpoints) ... ok
+test_forecast (test_project.TestProject.test_forecast) ... ok
+test_reconciliation (test_project.TestProject.test_reconciliation) ... ok
+test_retrieval (test_project.TestProject.test_retrieval) ... /mnt/data/StockPulse_Lite/backend/assistant.py:13: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.vectorstores import FAISS
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.855s
+
+OK

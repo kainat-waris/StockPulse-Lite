@@ -1,0 +1,35 @@
+{
+  "raw_records": 1067371,
+  "cleaned_records": 1033036,
+  "duplicates": 34335,
+  "missing_customer_raw": 243007,
+  "missing_customer_clean": 235151,
+  "sales_records": 1003357,
+  "return_records": 17915,
+  "excluded_non_merchandise": 11764,
+  "raw_signed_value": 19287250.57,
+  "deduplicated_signed_value": 18855533.7,
+  "gross_sales": 19643861.64,
+  "return_value": 716462.57,
+  "net_revenue": 18927399.07,
+  "outliers": {
+    "quantity": {
+      "lower": -15.5,
+      "upper": 28.5,
+      "flagged": 53019
+    },
+    "unit_price": {
+      "lower": -3.0700000000000003,
+      "upper": 8.45,
+      "flagged": 75064
+    },
+    "line_revenue": {
+      "lower": -16.225000000000005,
+      "upper": 38.05500000000001,
+      "flagged": 82136
+    }
+  },
+  "partial_month": "2011-12",
+  "start_date": "2009-12-01",
+  "end_date": "2011-12-09"
+}
