@@ -1,0 +1,19 @@
+{
+  "model": {
+    "MAE": 121.09,
+    "RMSE": 493.97,
+    "R2": 0.5686
+  },
+  "baseline": {
+    "MAE": 112.6,
+    "RMSE": 463.35,
+    "R2": 0.6205
+  },
+  "train_rows": 64445,
+  "test_rows": 17591,
+  "first_test_month": "2011-08",
+  "last_test_month": "2011-11",
+  "target": "monthly net merchandise revenue",
+  "absolute_error_p90": 230.75,
+  "note": "One-step walk-forward evaluation using actual prior-month data. Missing observed months after first sale are recorded zero sales, not proof of availability. Error band is a heuristic, not a calibrated prediction interval."
+}
