@@ -1,0 +1,23 @@
+# Data dictionary
+Primary table: dataset/cleaned/transactions.parquet. Grain: one deduplicated invoice line. IDs are strings, not measurements. Money is GBP; retain source precision internally, display rounded cents.
+- source_row_id: 1-based row number excluding CSV header.
+- invoice_id: raw invoice trimmed and uppercase; C prefix cancellation, A adjustments.
+- product_id / product_id_raw: standardized / original stock code; alias merges documented.
+- product_name / description_raw: normalized and repaired / original description.
+- display_name: most frequent paid-sale description per stock code, with fallback.
+- description_missing_original: whether description needed repair.
+- quantity: signed integer units.
+- unit_price: price per unit, float.
+- customer_id: nullable string, no fabricated IDs.
+- is_identified_customer: true when ID exists.
+- transaction_datetime: parsed invoice timestamp; no timezone inferred.
+- country / country_raw: standardized / original country or region label.
+- line_revenue: signed quantity times price, includes all transaction types.
+- transaction_type: merchandise_sale, merchandise_return, shipping_charge, discount, financial_adjustment, fees, sample, gift_voucher, test, review_required, cancellation_review, zero_price_transaction, invalid_record.
+- cancellation_review: positive quantity with a C invoice; excluded from merchandise.
+- gross_sales: line revenue for merchandise sales, otherwise zero.
+- return_value: positive value of merchandise return lines, otherwise zero.
+- net_revenue: gross_sales minus return_value (not accounting profit).
+- year_month: YYYY-MM.
+- is_incomplete_month: true for December 2011.
+- outlier_quantity, outlier_unit_price, outlier_line_revenue: global IQR flags on sale rows, diagnostic only.
